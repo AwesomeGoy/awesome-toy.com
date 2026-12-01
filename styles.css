@@ -35,7 +35,7 @@ header.home h1{font-size:clamp(1.15rem,2.5vw,1.6rem);font-weight:600;max-width:1
 .bookgrid{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:36px;align-items:start;margin-bottom:40px}@media(max-width:700px){.bookgrid{grid-template-columns:1fr}}
 .cover{width:100%;border-radius:10px;box-shadow:0 6px 22px rgba(90,60,30,.25)}.bt{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.25}.by{font-style:italic;font-family:Georgia,serif;font-size:1.1rem}
 .book .btn{display:inline-block}.free{margin-top:18px}
-.samples{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}.samples img{width:100%;border-radius:8px;box-shadow:0 3px 12px rgba(90,60,30,.18);background:#fff}
+.samples{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}.samples a{display:block}.samples img{display:block;width:100%;border-radius:8px;box-shadow:0 3px 12px rgba(90,60,30,.18);background:#fff}
 .intro{text-align:center;font-size:1.05rem}.about{max-width:720px}.draft{display:inline-block;background:#ffe08a;color:#3a2e26;padding:4px 12px;border-radius:6px;font-weight:700}
 
 .guides{margin-top:52px}.guides .sec,.guides .intro{text-align:center}
@@ -75,3 +75,22 @@ header.home h1{font-size:clamp(1.15rem,2.5vw,1.6rem);font-weight:600;max-width:1
 @media(max-width:500px){.meet-max{margin:28px 0 36px}.meet-max figcaption{font-size:.9rem;padding:12px 14px 14px}}
 
 .buy-links{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0 0 8px}.buy-links .btn{align-self:flex-start;margin:0}
+
+/* In-page Look inside viewer. Sample links used to open a raw JPEG, which
+   on iPhone uses Safari's image viewer but on iPad leaves the book page. */
+.li-viewer{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:#1a120e;color:#fbf6ee;font-family:system-ui,sans-serif}
+.li-viewer[hidden]{display:none}
+.li-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;flex:0 0 auto}
+.li-count{font-weight:600;font-size:.95rem}
+.li-close{appearance:none;border:0;background:transparent;color:#fbf6ee;width:48px;height:48px;font-size:2rem;line-height:1;border-radius:8px;cursor:pointer}
+.li-close:hover,.li-nav:hover{background:rgba(255,255,255,.12)}
+.li-stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.li-stage img{max-width:min(100% - 24px, 900px);max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:6px;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.li-nav{position:absolute;top:50%;transform:translateY(-50%);appearance:none;border:0;background:rgba(26,18,14,.55);color:#fbf6ee;width:48px;height:64px;font-size:2rem;line-height:1;border-radius:8px;cursor:pointer;z-index:1}
+.li-prev{left:8px}
+.li-next{right:8px}
+.li-nav[hidden]{display:none}
+.li-caption{flex:0 0 auto;padding:10px 16px 16px;text-align:center;font-size:.92rem;line-height:1.45;color:#e8d9c8}
+@media(max-width:700px){.li-nav{width:44px;height:56px}}
+@media(prefers-reduced-motion:reduce){.li-stage img{transition:none}}
+body.li-open{overflow:hidden;touch-action:none}
