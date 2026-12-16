@@ -89,3 +89,9 @@ header.home h1{font-size:clamp(1.15rem,2.5vw,1.6rem);font-weight:600;max-width:1
 @media(max-width:700px){.li-nav{width:44px;height:56px}}
 @media(prefers-reduced-motion:reduce){.li-stage img{transition:none}}
 body.li-open{overflow:hidden;touch-action:none}
+
+header.home{position:relative}
+.desert-band{position:absolute;left:0;right:0;bottom:0;height:130px;z-index:0;pointer-events:none;background:url(images/thor-max/desert-band.webp) center bottom/100% 100% no-repeat}
+header.home>:not(.desert-band):not(.thor-wave){position:relative}
+@media(min-width:1200px){header.home>.thor-wave{position:absolute}}
+@media(min-width:1200px){.desert-band{height:74px}}
